@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cấp quyền ví — NightZone (Mainnet)</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    body { font-family: monospace; background: #111; color: #0f0; padding: 20px; }
+    button { padding: 12px 20px; margin: 10px 0; font-size: 16px; cursor: pointer; }
+    #log { white-space: pre-wrap; background: #000; padding: 15px; border: 1px solid #0f0; min-height: 200px; overflow: auto; }
+    #uid { font-size: 20px; font-weight: bold; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h2>Cấp quyền ví — NightZone (Mainnet)</h2>
+  <p>Cấp quyền ví để sau này app NightZone Mainnet gửi được Test-Pi (A2U). Chỉ cấp quyền, chưa gửi tiền.</p>
+  <button id="btnLogin">CẤP QUYỀN VÍ</button>
+  <div id="log">Bấm nút để cấp quyền ví cho app NightZone Mainnet...</div>
+
+<script>
+  const Pi = window.Pi;
+  // NightZone Mainnet: sandbox: false
+  Pi.init({ version: "2.0", sandbox: false });
+
+  function addLog(m) {
+    const el = document.getElementById('log');
+    el.textContent += "\n[" + new Date().toLocaleTimeString() + "] " + m;
+    el.scrollTop = el.scrollHeight;
+    console.log(m);
+  }
+
+  document.getElementById('btnLogin').onclick = async () => {
+    try {
+      addLog("Đang yêu cầu xác thực Pi Network...");
+      const auth = await Pi.authenticate(['username', 'wallet_address'], (incompletePayment) => {
+        addLog("Phát hiện giao dịch chưa hoàn thành: " + incompletePayment.identifier);
+      });
+      addLog("Đăng nhập thành công!");
+      addLog("Username: " + auth.user.username);
+      addLog("UID: " + auth.user.uid);
+      addLog("--- Đã cấp quyền ví cho app NightZone Mainnet ---");
+    } catch (e) {
+      addLog("Lỗi đăng nhập: " + e.message);
+    }
+  };
+</script>
+</body>
+</html>
