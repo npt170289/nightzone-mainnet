@@ -1,0 +1,686 @@
+/* NightZone Mainnet — Hub welcome gate.
+   Custom CSS, NO Tailwind (no purge risk). Mobile-first.
+   Neutral theme: dark navy base + calm gold accent.
+   NOT Garden red, NOT Lumia neon jungle. */
+:root {
+  --bg: #05080f;
+  --bg-soft: #0b1220;
+  --card: #0f172a;
+  --card-border: rgba(255, 255, 255, 0.10);
+  --gold: #d4af37;
+  --gold-soft: rgba(212, 175, 55, 0.14);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.65);
+  --muted-2: rgba(255, 255, 255, 0.45);
+  --green: #22c55e;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(rgba(5, 8, 15, 0.80), rgba(5, 8, 15, 0.80)), url("../images/bg-nightzone.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- Header ---------- */
+.nz-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(5, 8, 15, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nz-header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nz-logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.nz-logo span { color: var(--gold); }
+.nz-nav { display: flex; gap: 4px; }
+.nz-nav a {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.nz-nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+
+/* ---------- Layout ---------- */
+.nz-main { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
+.nz-section { padding: 40px 0 8px; }
+.nz-sec-title {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+/* Section titles reveal on scroll (JS adds .reveal then .in via
+   IntersectionObserver). Hidden state is applied by JS only, so
+   no-JS still shows the titles. */
+.nz-sec-title.reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.nz-sec-title.reveal.in { opacity: 1; transform: translateY(0); }
+/* Colorful 3D sparkling display titles (Nguyễn, 2026-11-22: font sặc sỡ 3D lấp lánh).
+   Display titles ONLY — hero NIGHTZONE + 4 section titles. Body text stays
+   Be Vietnam Pro regular for readability. Vivid gradient (gold → pink →
+   purple → cyan) + 3D extrusion (layered drop-shadow) + slow shimmer sweep.
+   NOTE: this block must stay BEFORE the .nz-hero h1 rule below — same
+   specificity, so the h1 rule's own animation (shimmer + glow) wins. */
+.nz-hero h1,
+.nz-sec-title {
+  font-weight: 900;
+  background: linear-gradient(90deg, #ffd166 0%, #ff5e8a 25%, #a855f7 50%, #22d3ee 75%, #ffd166 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(10, 4, 24, 0.9)) drop-shadow(0 4px 0 rgba(10, 4, 24, 0.6)) drop-shadow(0 10px 20px rgba(168, 85, 247, 0.45));
+  animation: nz-shimmer 7s linear infinite;
+}
+/* Slow shimmer sweep across the gradient (no strobe, no flashing). */
+@keyframes nz-shimmer {
+  from { background-position: 0% center; }
+  to { background-position: 200% center; }
+}
+/* ---------- Hero ---------- */
+.nz-hero { text-align: center; padding: 56px 0 24px; }
+.nz-hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.nz-hero h1 {
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+  /* Display treatment (shared rule below) + glow pulse on top of shimmer. */
+  animation: nz-shimmer 7s linear infinite, nz-glow 4s ease-in-out infinite;
+}
+/* Gentle glow pulse + letter-spacing breathing (slow 4s cycle, no strobe).
+   Animates the drop-shadow filter — text-shadow would bleed through the
+   transparent gradient fill. */
+@keyframes nz-glow {
+  0%, 100% {
+    filter: drop-shadow(0 2px 0 rgba(10, 4, 24, 0.9)) drop-shadow(0 4px 0 rgba(10, 4, 24, 0.6)) drop-shadow(0 0 14px rgba(212, 175, 55, 0.35)) drop-shadow(0 10px 20px rgba(168, 85, 247, 0.35));
+    letter-spacing: 0.14em;
+  }
+  50% {
+    filter: drop-shadow(0 2px 0 rgba(10, 4, 24, 0.9)) drop-shadow(0 4px 0 rgba(10, 4, 24, 0.6)) drop-shadow(0 0 32px rgba(255, 94, 138, 0.55)) drop-shadow(0 10px 26px rgba(168, 85, 247, 0.6));
+    letter-spacing: 0.18em;
+  }
+}
+.nz-hero-tagline {
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.nz-hero-tagline-cn {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.nz-hero-tagline-en {
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.nz-hero-intro {
+  margin: 18px auto 0;
+  max-width: 560px;
+  font-size: 14px;
+  animation: nz-rise 0.9s ease-out both;
+}
+/* Trilingual welcome: VI white bold / CN gold / EN muted, one line each. */
+.nz-hero-intro span { display: block; }
+.nz-intro-vi { color: var(--text); font-weight: 600; }
+.nz-intro-cn { color: var(--gold); margin-top: 6px; }
+.nz-intro-en { color: var(--muted); font-size: 13px; margin-top: 6px; }
+/* Welcome text fades in and slides up on load (once, moderate speed). */
+@keyframes nz-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.nz-hero-cta { margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.nz-btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.nz-btn-gold { background: var(--gold); color: #111111; }
+.nz-btn-ghost { border-color: rgba(255, 255, 255, 0.25); color: var(--text); }
+.nz-btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ---------- Member cards ---------- */
+.nz-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.nz-card {
+  background: rgba(15, 23, 42, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+/* Vertical banner: tall portrait venue image on top (3:4), full-bleed,
+   cropped with object-fit: cover. Links to the member website. */
+.nz-card-media {
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+  flex-shrink: 0;
+}
+.nz-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.nz-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+/* Always-visible gradient border (Lumia ::after + mask technique).
+   Gold -> purple -> teal: neutral NightZone accent, kept consistent site-wide. */
+.nz-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  padding: 2px;
+  background: linear-gradient(135deg, #d4af37, #a855f7, #14b8a6);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.nz-card-cat {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.nz-card h3 { font-size: 21px; font-weight: 700; line-height: 1.25; }
+.nz-card-tagline { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.nz-card-intro { font-size: 14px; color: var(--text); margin-top: 12px; flex: 1; }
+.nz-card-facts { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.nz-card-facts div { margin-top: 4px; }
+.nz-card-facts b { color: var(--text); font-weight: 600; }
+.nz-card-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.nz-card-visit {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #111111;
+  font-size: 14px;
+  font-weight: 700;
+}
+.nz-card-maps {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline;
+}
+.nz-card-maps:hover { color: var(--gold); }
+.nz-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--green);
+  margin-top: 10px;
+}
+.nz-open-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+
+/* ---------- Member intro ---------- */
+.nz-intro-block {
+  background: rgba(11, 18, 32, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.nz-intro-block h3 { font-size: 16px; font-weight: 700; }
+.nz-intro-block h3 span { color: var(--gold); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 8px; }
+.nz-intro-block p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+/* ---------- Map ---------- */
+.nz-map-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.nz-map-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.nz-map-item h3 { font-size: 15px; font-weight: 700; }
+.nz-map-item p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.nz-map-link {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.nz-map-note { font-size: 13px; color: var(--muted-2); margin-top: 12px; }
+
+/* ---------- Moments collage (scattered, playful) ---------- */
+.nz-collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 150px;
+  grid-auto-flow: dense;
+  gap: 10px;
+}
+.nz-col-item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: var(--card);
+  transition: transform 0.25s ease;
+}
+/* Subtle always-visible gradient frame, same palette as the member cards. */
+.nz-col-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.9), rgba(168, 85, 247, 0.9), rgba(20, 184, 166, 0.9));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.nz-col-item img, .nz-col-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nz-col-item.col-tall { grid-row: span 2; }
+.nz-col-item.col-wide { grid-column: span 2; }
+.nz-col-item:nth-child(3n+1) { transform: rotate(-1.2deg); }
+.nz-col-item:nth-child(3n+2) { transform: rotate(1deg); }
+.nz-col-item:nth-child(3n) { transform: rotate(-0.6deg); }
+.nz-col-item:hover, .nz-col-item:focus-visible { transform: rotate(0deg) scale(1.02); z-index: 2; }
+.nz-col-label {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(5, 8, 15, 0.85);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nz-col-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.nz-collage-note { font-size: 13px; color: var(--muted-2); margin-top: 14px; text-align: center; }
+
+/* ---------- Footer ---------- */
+.nz-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 48px;
+  padding: 28px 16px 32px;
+  text-align: center;
+}
+.nz-footer-links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.nz-footer-links a { font-size: 13px; color: var(--muted); text-decoration: underline; }
+.nz-footer-links a:hover { color: var(--gold); }
+.nz-footer p { font-size: 12px; color: var(--muted-2); }
+.nz-footer-brand {
+  letter-spacing: 0.22em;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.nz-footer-brand span { color: var(--gold); }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  body { font-size: 16px; }
+  .nz-hero h1 { font-size: 64px; }
+  .nz-hero-tagline { font-size: 19px; }
+  .nz-cards { grid-template-columns: repeat(3, 1fr); }
+  .nz-collage { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 150px; gap: 12px; }
+  .nz-map-list { grid-template-columns: repeat(2, 1fr); }
+  .nz-sec-title { font-size: 22px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nz-hero h1, .nz-hero-intro, .nz-sec-title { animation: none; }
+  .nz-sec-title.reveal { opacity: 1; transform: none; transition: none; }
+  .nz-col-item { transition: none; }
+}
+
+/* ---------- Chatbot (Phase B, Tier 1 only) ----------
+   Floating button + modal. Same design language as the hub:
+   Be Vietnam Pro, dark navy, gold accent, gradient border.
+   Tier 2 (Pi AI) is deferred: the AI tab shows an UNAVAILABLE notice;
+   no Pi iframe is embedded. */
+.nz-chat-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, 0.9);
+  background: var(--gold);
+  color: #111111;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(212, 175, 55, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nz-chat-fab:hover { background: #e3c15a; }
+.nz-chat-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(5, 8, 15, 0.72);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.nz-chat-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 78vh;
+  max-height: 640px;
+  background: rgba(11, 18, 32, 0.97);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid transparent;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.nz-chat-modal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #d4af37, #a855f7, #14b8a6);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.nz-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+.nz-chat-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.nz-chat-title { font-size: 15px; font-weight: 700; flex: 1; }
+.nz-chat-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.nz-chat-close:hover { color: var(--text); }
+.nz-chat-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 0;
+  flex-shrink: 0;
+}
+.nz-chat-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nz-chat-tab.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #111111;
+}
+.nz-chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nz-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-line;
+  word-break: break-word;
+}
+.nz-msg.bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom-left-radius: 4px;
+}
+.nz-msg.user {
+  align-self: flex-end;
+  background: var(--gold);
+  color: #111111;
+  font-weight: 600;
+  border-bottom-right-radius: 4px;
+}
+.nz-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: flex-start;
+  max-width: 92%;
+}
+.nz-msg-link {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+.nz-msg-link:hover { background: var(--gold-soft); }
+.nz-chat-ai {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+}
+/* Pi AI iframe (Tier 2, lazy-loaded in Pi Browser only). */
+.nz-chat-iframe {
+  flex: 1;
+  border: none;
+  width: 100%;
+  min-height: 320px;
+  background: #fff;
+}
+.nz-chat-ai p { margin-bottom: 10px; }
+.nz-chat-ai p b { color: var(--text); }
+.nz-chat-ai-en { font-size: 13px; color: var(--muted-2); }
+.nz-chat-ai-back {
+  margin-top: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nz-chat-ai-back:hover { background: var(--gold-soft); }
+.nz-chat-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 14px 10px;
+  flex-shrink: 0;
+}
+.nz-chat-chips button {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nz-chat-chips button:hover { border-color: var(--gold); color: var(--gold); }
+.nz-chat-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 14px;
+  flex-shrink: 0;
+}
+.nz-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+.nz-chat-input:focus { border-color: var(--gold); }
+.nz-chat-send {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gold);
+  color: #111111;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+@media (min-width: 768px) {
+  .nz-chat-backdrop { align-items: flex-end; justify-content: flex-end; }
+  .nz-chat-modal {
+    width: 380px;
+    height: 560px;
+    max-height: calc(100vh - 100px);
+    margin: 0 16px 88px 0;
+    border-radius: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nz-chat-fab, .nz-msg { transition: none; }
+}

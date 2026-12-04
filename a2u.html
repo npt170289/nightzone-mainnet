@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NightZone — A2U Batch (Mainnet app, Test-Pi)</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    body { font-family: monospace; background: #111; color: #0f0; padding: 20px; }
+    button { padding: 12px 20px; margin: 10px; font-size: 16px; cursor: pointer; }
+    #log { white-space: pre-wrap; background: #000; padding: 15px; border: 1px solid #0f0; height: 400px; overflow: auto; }
+    .note { color: #ff0; }
+  </style>
+</head>
+<body>
+  <h2>🚀 NightZone — Batch A2U (app Mainnet, pay Test-Pi thật)</h2>
+  <p class="note">TRƯỚC KHI BẮN: cả 5 người trong danh sách phải đăng nhập 1 lần ở trang này
+  (nút 1, cấp quyền wallet_address) thì Pi API mới cho phép tạo payment tới ví của họ
+  — thiếu quyền này sẽ lỗi missing_scope. Admin (thuongsheva) đăng nhập bằng tài khoản
+  của mình để lấy accessToken, rồi bấm nút 2 để bắn cả 5 UID, mỗi UID 1 Test-Pi.</p>
+  <p class="note">LƯU Ý: app nhãn Mainnet chưa có outgoing wallet được nối trong Portal nên
+  Pi API có thể trả HTTP 400 feature_not_available — đây là giới hạn của Portal,
+  KHÔNG phải lỗi code. PCT kiểm tra A2U ở app Testnet ghép cặp (NightZone Testnet),
+  không phải ở app Mainnet này.</p>
+  <button id="btnLogin">1. ĐĂNG NHẬP PI</button>
+  <button id="btnPay">2. BẮN 5 UID</button>
+  <div id="log">Sẵn sàng kết nối...</div>
+
+<script>
+  const Pi = window.Pi;
+  // NightZone Mainnet: sandbox: false
+  Pi.init({ version: "2.0", sandbox: false });
+
+  // Danh sách 5 UID NightZone Mainnet (lấy qua uid.html 2026-12-03).
+  // Username chỉ là nhãn hiển thị — Pi API chỉ cần UID đúng.
+  // thuongsheva01 là tài khoản riêng, khác thuongsheva.
+  const TARGET_UIDS = [
+    { username: "thuongsheva",       uid: "f3995c21-f13d-4161-9a41-db354b32f97d" },
+    { username: "dttngan123",        uid: "748153b0-430d-46eb-a2c6-418ce97efae9" },
+    { username: "thuongsheva01",     uid: "add854b9-4b48-43bd-9a52-9f3a36b1cfd3" },
+    { username: "phithuong07",       uid: "7f90d8b4-b593-471a-8849-485c16f8a391" },
+    { username: "tuantran123456777", uid: "171f1304-94f7-45fc-ad1d-1a8f8cf3628f" }
+  ];
+
+  function addLog(m) {
+    const el = document.getElementById('log');
+    el.textContent += "\n[" + new Date().toLocaleTimeString() + "] " + m;
+    el.scrollTop = el.scrollHeight;
+    console.log(m);
+  }
+
+  let tokenSession = null;
+
+  document.getElementById('btnLogin').onclick = async () => {
+    try {
+      addLog("🔄 Đang yêu cầu xác thực Pi Network (username + payments + wallet_address)...");
+      // 'wallet_address' BẮT BUỘC để A2U pay được: user phải cấp quyền này cho app
+      // thì Pi API mới cho phép tạo payment tới ví của user (lỗi missing_scope nếu thiếu).
+      const auth = await Pi.authenticate(['username', 'payments', 'wallet_address'], (incompletePayment) => {
+        addLog("⚠️ Phát hiện giao dịch chưa hoàn thành: " + incompletePayment.identifier);
+      });
+      tokenSession = auth.accessToken;
+      addLog("✅ Đăng nhập thành công! User UID: " + auth.user.uid);
+      addLog("ℹ️ Đã cấp quyền wallet_address cho app — giờ app mới pay A2U được cho tài khoản này.");
+    } catch (e) {
+      addLog("❌ Lỗi đăng nhập: " + e.message);
+    }
+  };
+
+  document.getElementById('btnPay').onclick = async () => {
+    // Khoa admin: backend chi cho admin pay — phai dang nhap (nut 1)
+    // truoc de co accessToken, gui kem trong moi lan pay.
+    if (!tokenSession) {
+      addLog("❌ Chua dang nhap! Bam nut 1. ĐĂNG NHẬP PI truoc (dang nhap bang tai khoan admin), roi moi bam nut 2.");
+      return;
+    }
+    addLog("🚀 BẮT ĐẦU QUY TRÌNH BẮN A2U CHO 5 UID (pay thật trên blockchain)...");
+    let okCount = 0;
+
+    for (let i = 0; i < TARGET_UIDS.length; i++) {
+      const user = TARGET_UIDS[i];
+      addLog(`⏳ [${i + 1}/5] Đang gửi A2U cho @${user.username} (${user.uid.slice(0, 8)}...)`);
+
+      try {
+        const response = await fetch('/api/a2u', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            uid: user.uid,
+            username: user.username,
+            amount: 1,
+            accessToken: tokenSession
+          })
+        });
+
+        const result = await response.json().catch(() => ({}));
+        // Kết quả THẬT nằm trong result.data[0] (backend trả từng UID).
+        // Bản cũ chỉ kiểm tra success ở cấp ngoài (luôn true) nên báo khống.
+        const item = result.data && result.data[0];
+
+        if (response.ok && result.success && item && item.ok) {
+          okCount++;
+          addLog(`✅ [${i + 1}/5] @${user.username} THÀNH CÔNG THẬT! PaymentID: ${item.paymentId} | TX: ${item.txid}`);
+        } else {
+          const err = (item && item.error) || result.error || (`HTTP ${response.status} ` + JSON.stringify(result));
+          addLog(`❌ [${i + 1}/5] @${user.username} THẤT BẠI: ${err}`);
+        }
+      } catch (err) {
+        addLog(`❌ [${i + 1}/5] Lỗi kết nối mạng: ${err.message}`);
+      }
+
+      // Nghỉ 1.5 giây giữa mỗi lần bắn để tránh nghẽn request
+      await new Promise(r => setTimeout(r, 1500));
+    }
+
+    addLog(`🎉 HOÀN TẤT: ${okCount}/5 UID pay thành công thật. Kiểm tra ví app để đối chiếu.`);
+    if (okCount < 5) {
+      addLog(`⚠️ Có ${5 - okCount} UID thất bại — xem lỗi ở trên, KHÔNG phải tất cả đều thành công.`);
+    }
+  };
+</script>
+</body>
+</html>

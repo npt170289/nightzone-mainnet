@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightZone — Cổng chào hệ sinh thái</title>
+<meta name="description" content="NightZone là điểm truy cập chung — khám phá, kết nối và điều hướng tới 303 Garden Station, Lumina 909 và Lovely Animals.">
+<meta property="og:title" content="NightZone — Cổng chào hệ sinh thái">
+<meta property="og:description" content="Khám phá, kết nối và điều hướng tới 303 Garden Station, Lumina 909 và Lovely Animals.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nightzone-mainnet.vercel.app/">
+<meta property="og:image" content="https://nightzone-mainnet.vercel.app/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NightZone — Cổng chào hệ sinh thái">
+<meta name="twitter:description" content="Khám phá, kết nối và điều hướng tới 303 Garden Station, Lumina 909 và Lovely Animals.">
+<meta name="twitter:image" content="https://nightzone-mainnet.vercel.app/images/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305080f'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='bold' fill='%23d4af37' text-anchor='middle'%3ENZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/manh-ghep.css">
+</head>
+<body>
+<header class="nz-header">
+  <div class="nz-header-inner">
+    <a class="nz-logo" href="#">NIGHT<span>ZONE</span></a>
+    <nav class="nz-nav">
+      <a href="#kham-pha">Khám phá</a>
+      <a href="#khoanh-khac">Khoảnh khắc</a>
+      <a href="#thanh-vien">Thành viên</a>
+      <a href="#ban-do">Bản đồ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="nz-main">
+  <!-- Hero -->
+  <section class="nz-hero">
+    <div class="nz-hero-eyebrow">Hệ sinh thái · Web2 Hub</div>
+    <h1>NIGHTZONE</h1>
+    <div class="nz-hero-tagline">Cổng chào hệ sinh thái</div>
+    <div class="nz-hero-tagline-cn">生态系统门户</div>
+    <div class="nz-hero-tagline-en">Ecosystem Gateway</div>
+    <div class="nz-hero-intro">
+      <span class="nz-intro-vi">Chào mừng đến NightZone — cổng vào 2 tụ điểm giải trí về đêm: 303 Garden Station (Gò Vấp) &amp; Lumina 909 (Chợ Quán). Chọn quán, vào thẳng website, đặt bàn ngay.</span>
+      <span class="nz-intro-cn">欢迎来到 NightZone — 通往两大夜间娱乐场所的门户：303 Garden Station（Gò Vấp）&amp; Lumina 909（Chợ Quán）。选择场所，直接进入网站，立即订位。</span>
+      <span class="nz-intro-en">Welcome to NightZone — your gateway to 2 nightlife hotspots: 303 Garden Station (Gò Vấp) &amp; Lumina 909 (Chợ Quán). Pick a venue, go straight to its website, book a table now.</span>
+    </div>
+    <div class="nz-hero-cta">
+      <a class="nz-btn nz-btn-gold" href="#kham-pha">Khám phá ngay ↓</a>
+      <a class="nz-btn nz-btn-ghost" href="#thanh-vien">Giới thiệu thành viên</a>
+    </div>
+  </section>
+
+  <!-- Discovery: 3 member cards -->
+  <section class="nz-section" id="kham-pha">
+    <h2 class="nz-sec-title">Khám phá</h2>
+    <div class="nz-cards" id="nz-cards">
+      <p style="color:rgba(255,255,255,.65);font-size:14px;">Đang tải danh sách thành viên…</p>
+    </div>
+  </section>
+
+  <!-- Moments: scattered collage from the 3 members' libraries -->
+  <section class="nz-section" id="khoanh-khac">
+    <h2 class="nz-sec-title">Khoảnh khắc</h2>
+    <div class="nz-collage" id="nz-collage"></div>
+    <p class="nz-collage-note">Bấm vào ảnh để qua website của quán đó.</p>
+  </section>
+
+  <!-- Member introduction -->
+  <section class="nz-section" id="thanh-vien">
+    <h2 class="nz-sec-title">Giới thiệu thành viên</h2>
+    <div id="nz-intro"></div>
+  </section>
+
+  <!-- Map: simple Google Maps links for the 2 venues -->
+  <section class="nz-section" id="ban-do">
+    <h2 class="nz-sec-title">Bản đồ</h2>
+    <div class="nz-map-list" id="nz-map-list"></div>
+    <p class="nz-map-note">Lovely Animals là nội dung online (podcast, vlog) nên không có địa điểm vật lý.</p>
+  </section>
+</main>
+
+<footer class="nz-footer">
+  <div class="nz-footer-brand">NIGHT<span>ZONE</span></div>
+  <div class="nz-footer-links">
+    <a href="https://gardenstation303-mainnet.vercel.app" target="_blank" rel="noopener noreferrer">303 Garden Station ↗</a>
+    <a href="https://lumina909.vercel.app" target="_blank" rel="noopener noreferrer">Lumina 909 ↗</a>
+    <a href="https://tnkh160389.github.io" target="_blank" rel="noopener noreferrer">Lovely Animals ↗</a>
+  </div>
+  <div class="nz-footer-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </div>
+  <p>© 2026 NightZone — Cổng chào hệ sinh thái. Mỗi website thành viên tự quản lý nội dung và hoạt động của mình.</p>
+</footer>
+
+<script src="js/pi-sdk.js"></script>
+<script src="js/chatbot-intent.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/main.js"></script>
+<script src="js/manh-ghep.js"></script>
+
+<!-- Chatbot Tier 1 (internal) + Tier 2 (Pi AI): floating button, bottom-right -->
+<button type="button" class="nz-chat-fab" id="nz-chat-fab" aria-label="Chat với NightZone">💬</button>
+</body>
+</html>
