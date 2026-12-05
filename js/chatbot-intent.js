@@ -137,8 +137,8 @@
     if (has("đặt bàn", "dat ban", "đặt", "dat", "booking", "book", "reservation", "reserve", "table", "预订", "预定", "订桌", "订位", "订座")) {
       if (!garden || !lumia) return dataNotReady(lang);
       if (lang === "cn") return { text: "NightZone 不接受订位。请通过场所网站订位，或致电：303 Garden Station — " + (garden.hotline_name ? garden.hotline_name + " " : "") + garden.hotline + "；Lumina 909 — " + (lumia.hotline_name ? lumia.hotline_name + " " : "") + lumia.hotline + "。两家营业时间均为 " + garden.hours + "。", actions: bothActions() };
-      if (lang === "en") return { text: "NightZone doesn't take bookings. Please book through the venue website or by phone: 303 Garden Station — " + (garden.hotline_name ? garden.hotline_name + " " : "") + garden.hotline + "; Lumia 909 — " + (lumia.hotline_name ? lumia.hotline_name + " " : "") + lumia.hotline + ". Both open " + garden.hours + ".", actions: bothActions() };
-      return { text: "Dạ NightZone không nhận đặt bàn ạ. Bạn đặt bàn qua website của quán hoặc gọi hotline: 303 Garden Station — " + (garden.hotline_name ? garden.hotline_name + " " : "") + garden.hotline + "; Lumia 909 — " + (lumia.hotline_name ? lumia.hotline_name + " " : "") + lumia.hotline + ". Cả 2 quán đều mở " + garden.hours + " ạ.", actions: bothActions() };
+      if (lang === "en") return { text: "NightZone doesn't take bookings. Please book through the venue website or by phone: 303 Garden Station — " + (garden.hotline_name ? garden.hotline_name + " " : "") + garden.hotline + "; Lumina 909 — " + (lumia.hotline_name ? lumia.hotline_name + " " : "") + lumia.hotline + ". Both open " + garden.hours + ".", actions: bothActions() };
+      return { text: "Dạ NightZone không nhận đặt bàn ạ. Bạn đặt bàn qua website của quán hoặc gọi hotline: 303 Garden Station — " + (garden.hotline_name ? garden.hotline_name + " " : "") + garden.hotline + "; Lumina 909 — " + (lumia.hotline_name ? lumia.hotline_name + " " : "") + lumia.hotline + ". Cả 2 quán đều mở " + garden.hours + " ạ.", actions: bothActions() };
     }
 
     /* ---- Intent 2: discover a venue (Member Discovery only) ----
@@ -173,17 +173,17 @@
       var route = (lang === "cn")
         ? "具体菜品、价格和优惠请直接查看场所网站或致电：303 Garden Station — " + (garden.hotline_name ? garden.hotline_name + " " : "") + garden.hotline + "；Lumina 909 — " + (lumia.hotline_name ? lumia.hotline_name + " " : "") + lumia.hotline + "。我这里没有价格信息，所以不便回答价格问题。"
         : (lang === "en")
-        ? "For specific dishes, prices, and promotions, please check the venue website or call: 303 Garden Station — " + (garden.hotline_name ? garden.hotline_name + " " : "") + garden.hotline + "; Lumia 909 — " + (lumia.hotline_name ? lumia.hotline_name + " " : "") + lumia.hotline + ". I don't have price information here, so I can't answer price questions."
+        ? "For specific dishes, prices, and promotions, please check the venue website or call: 303 Garden Station — " + (garden.hotline_name ? garden.hotline_name + " " : "") + garden.hotline + "; Lumina 909 — " + (lumia.hotline_name ? lumia.hotline_name + " " : "") + lumia.hotline + ". I don't have price information here, so I can't answer price questions."
         : "Món cụ thể, giá và khuyến mãi bạn xem trên website của quán hoặc gọi hotline: 303 Garden Station — " + (garden.hotline_name ? garden.hotline_name + " " : "") + garden.hotline + "; Lumina 909 — " + (lumia.hotline_name ? lumia.hotline_name + " " : "") + lumia.hotline + ". Mình không có thông tin giá ở đây nên không trả lời được câu hỏi về giá ạ.";
       return { text: counts + "\n" + route, actions: bothActions() };
     }
 
     /* ---- Intent 4: info about a specific venue ---- */
-    if (has("địa chỉ", "dia chi", "ở đâu", "o dau", "giờ", "gio", "mở cửa", "mo cua", "hotline", "liên hệ", "lien he", "điện thoại", "dien thoai", "số điện thoại", "so dien thoai", "address", "hours", "open", "contact", "phone", "tel", "garden", "303", "lumia", "909", "地址", "在哪", "营业", "时间", "电话", "联系")) {
+    if (has("địa chỉ", "dia chi", "ở đâu", "o dau", "giờ", "gio", "mở cửa", "mo cua", "hotline", "liên hệ", "lien he", "điện thoại", "dien thoai", "số điện thoại", "so dien thoai", "address", "hours", "open", "contact", "phone", "tel", "garden", "303", "lumia", "lumina", "909", "地址", "在哪", "营业", "时间", "电话", "联系")) {
       if (!garden || !lumia) return dataNotReady(lang);
       var target = null;
       if (has("garden", "303")) target = garden;
-      else if (has("lumia", "909")) target = lumia;
+      else if (has("lumia", "lumina", "909")) target = lumia;
       if (target) {
         return { text: venueInfoText(target, lang), actions: venueActions(target) };
       }
